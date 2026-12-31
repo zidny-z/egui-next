@@ -6,4 +6,5 @@ pub mod card;
 pub mod command_palette;
 pub mod hud;
 pub mod input;
+pub mod searchable_picker;
 pub mod toast;

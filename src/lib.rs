@@ -26,6 +26,7 @@ pub mod widgets {
     pub mod command_palette;
     pub mod hud;
     pub mod input;
+    pub mod searchable_picker;
     pub mod toast;
 }
 
@@ -46,6 +47,9 @@ pub mod prelude {
     pub use crate::widgets::command_palette::{CommandItem, CommandPalette};
     pub use crate::widgets::hud::WindowPreset;
     pub use crate::widgets::input::Input;
+    pub use crate::widgets::searchable_picker::{
+        PickerChoice, PickerGroup, PickerItem, PickerOptions, SearchablePicker,
+    };
     pub use crate::widgets::toast::{ToastKind, ToastManager};
     pub use eframe;
     pub use egui;
@@ -64,6 +68,18 @@ mod tests {
         let mut query = String::new();
         let mut toasts = ToastManager::new();
         let mut palette = CommandPalette::new();
+        let mut picker = SearchablePicker::new();
+        picker.open();
+        let picker_groups = [PickerGroup {
+            id: "group",
+            label: "Group",
+            meta: Some("meta".to_string()),
+            items: vec![PickerItem {
+                id: "item",
+                label: "Item",
+                detail: Some("detail"),
+            }],
+        }];
         let mut card_clicked = false;
 
         for _ in 0..2 {
@@ -118,6 +134,15 @@ mod tests {
                     shortcut: None,
                 }];
                 let _ = palette.show(&frame_ctx, &commands);
+                let _ = picker.show(
+                    &frame_ctx,
+                    &picker_groups,
+                    Some(PickerChoice {
+                        group_id: "group",
+                        item_id: "item",
+                    }),
+                    &PickerOptions::new("Choose").description("smoke picker"),
+                );
                 toasts.info("smoke toast");
                 toasts.show(&frame_ctx);
             });

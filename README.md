@@ -31,7 +31,7 @@
 - **A real design system out of the box** — Zinc dark/light tokens, border-driven elevation, controlled spacing scale, soft radii, and density presets.
 - **Modern typography and icons** — Inter (Regular/Medium/SemiBold), JetBrains Mono, and the Lucide icon font are bundled and wired into named font families. No asset hunting, no tofu icons.
 - **Motion that feels alive** — animated hover/press/focus transitions, mount/unmount `presence`, pulsing status dots, and shimmer skeletons. Repaints are requested only while animations are active.
-- **Pieces you would otherwise rewrite** — command palette (Cmd/Ctrl+K), toast stack, interactive cards, badges, search/text input, and a frameless always-on-top HUD viewport preset.
+- **Pieces you would otherwise rewrite** — command palette (Cmd/Ctrl+K), searchable grouped picker dialog, toast stack, interactive cards, badges, search/text input, and a frameless always-on-top HUD viewport preset.
 - **A live Theme Inspector (debug builds)** — tweak colors, spacing, radii, and animation timings at runtime; the release build compiles it to a no-op.
 - **Commercial-friendly licensing** — `MIT OR Apache-2.0`, with permissive OFL/ISC font and icon assets attributed in `NOTICE`.
 
@@ -46,7 +46,7 @@
 | **Typography** | `Text::h1`, `h2`, `body`, `label`, `muted`, `mono`, `caption` plus `icon()` helper. |
 | **Motion** | `ease_out_cubic`, `ease_out_quint`, `ease_in_out_cubic`, `animate_bool`, `presence`, `pulse_dot`, `skeleton_block`. |
 | **Layout** | `card`, `row`, `stack`, `between` (justify-between), `divider`, `spacer`, `grid_cards`, `virtual_list` (virtualized scrolling). |
-| **Widgets** | `Button`, `Badge`, `InteractiveCard`, `Input`, `ToastManager`, `CommandPalette`, `WindowPreset::floating_hud`. |
+| **Widgets** | `Button`, `Badge`, `InteractiveCard`, `Input`, `ToastManager`, `CommandPalette`, `SearchablePicker`, `WindowPreset::floating_hud`. |
 | **Inspector** | `ThemeInspector` — debug-only live token editor (`#[cfg(debug_assertions)]`). |
 | **Vibrancy (opt-in)** | `vibrancy` feature wrapping Windows Mica/Acrylic/blur and macOS `NSVisualEffectView`. |
 
@@ -60,6 +60,7 @@
 | `Input` | Text field and search-bar preset · animated focus ring · clear button · leading icon · vertically centered text. |
 | `ToastManager` | Bottom-right stack · Info/Success/Warning/Error · fade + slide-in · auto-dismiss · manual close. |
 | `CommandPalette` | Cmd/Ctrl+K · live filtering · ArrowUp/ArrowDown/Enter/Esc · backdrop click · returns the selected action id. |
+| `SearchablePicker` | Centered modal with backdrop, title/close, description, auto-focused search, grouped items with right-aligned group meta, selected highlight + check, empty state, Esc/backdrop close; returns `PickerChoice { group_id, item_id }`. |
 | `WindowPreset::floating_hud` | Frameless, transparent, always-on-top, taskbar-less viewport builder + draggable glass surface. |
 
 ## Command palette
@@ -69,6 +70,31 @@
 </p>
 
 `CommandPalette::show(ctx, &commands)` renders a centered overlay, auto-focuses the filter input, and returns `Option<&str>` with the chosen command id — easy to wire into a plain `match` action handler.
+
+## Searchable picker
+
+`SearchablePicker` is a reusable grouped list dialog for choosing one item from a longer catalog (languages, models, accounts, …). Hold it in your app state, call `open()`, then render it every frame:
+
+```rust
+let groups = [PickerGroup {
+    id: "id-ms",
+    label: "Indonesian, Malay",
+    meta: Some("~31.3 MB".to_string()),
+    items: vec![
+        PickerItem { id: "id", label: "Indonesian (Bahasa Indonesia)", detail: Some("id") },
+        PickerItem { id: "ms", label: "Malay (Bahasa Melayu)", detail: Some("ms") },
+    ],
+}];
+let options = PickerOptions::new("Choose recognition language")
+    .description("Picking a language selects the matching model pack.")
+    .search_placeholder("Search language, code, or model...");
+
+if let Some(choice) = picker.show(ctx, &groups, Some(PickerChoice { group_id: "id-ms", item_id: "id" }), &options) {
+    // choice.group_id + choice.item_id
+}
+```
+
+Filtering is case-insensitive across group label/id and item label/id/detail; a query matching a group shows all its items. The search field is auto-focused, the dialog closes on Esc, backdrop click, or the close button, and the scroll area grows to `max_height` only when results need it.
 
 ## Installation
 
