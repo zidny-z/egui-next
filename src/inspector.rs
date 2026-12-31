@@ -2,6 +2,7 @@
 
 use egui::Context;
 
+#[cfg(debug_assertions)]
 use crate::theme::apply_tokens;
 use crate::tokens::Tokens;
 

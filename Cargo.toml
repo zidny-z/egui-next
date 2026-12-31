@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 description = "A modern, lightweight, border-driven UI framework layer built on top of egui and eframe."
+repository = "https://github.com/zidny-z/egui-next"
 keywords = ["egui", "gui", "desktop", "ui", "framework"]
 categories = ["gui"]
 include = [
