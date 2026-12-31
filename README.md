@@ -1,20 +1,74 @@
-# egui-next
+<h1 align="center">egui-next</h1>
 
-A modern UI framework layer built on top of [`egui`](https://crates.io/crates/egui) and [`eframe`](https://crates.io/crates/eframe) 0.38.
+<p align="center">
+  <b>A modern, lightweight, border-driven UI framework layer for <code>egui</code> / <code>eframe</code>.</b><br/>
+  Native Rust speed and a Zinc design system — without the default "debug tool" look.
+</p>
 
-`egui-next` keeps egui's lightweight immediate-mode model and GPU rendering while replacing its default "debug tool" look with a border-driven Zinc design system, smooth micro-interactions, declarative layout primitives, and ready-to-use widgets.
+<p align="center">
+  <a href="#license"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg"></a>
+  <img alt="egui 0.38" src="https://img.shields.io/badge/egui-0.38-1f6feb.svg">
+  <img alt="Rust edition 2021" src="https://img.shields.io/badge/rust-edition%202021-orange.svg">
+  <img alt="Status v0.1" src="https://img.shields.io/badge/status-v0.1-brightgreen.svg">
+</p>
 
-> Built against egui/eframe 0.38, which uses the root-`Ui` model: implement `eframe::App::ui`, show panels with `CentralPanel::default().show(ui, ...)`, and obtain the context with `ui.ctx().clone()`.
+<p align="center">
+  <img src="assets/screenshots/showcase.png" alt="egui-next showcase application" width="88%">
+</p>
 
-## Highlights
+<p align="center">
+  <sub>The bundled <code>showcase</code> example: Zinc dark theme, Inter + JetBrains Mono, Lucide icons, interactive cards, badges, focus-aware search input, and buttons with animated hover/press states.</sub>
+</p>
 
-- **Design Token Engine** — centralized Zinc/Slate palette (dark + light), spacing scale, radii, typography scale, and density presets.
-- **Modern Typography & Icons** — bundled Inter (Regular/Medium/SemiBold), JetBrains Mono, and the Lucide icon font, loaded as named font families.
-- **Motion primitives** — easing helpers, hover animation wrapper, mount/unmount presence transitions, pulsing status dots, and skeleton loaders.
-- **Declarative layout** — `card`, `row`, `stack`, `between`, `divider`, `spacer`, `grid_cards`, and `virtual_list`.
-- **Ready widgets** — `Button` (Primary/Secondary/Ghost/Destructive), `Badge`, `InteractiveCard`, `Input` (text + search), `ToastManager`, `CommandPalette` (Cmd/Ctrl+K), and `WindowPreset::floating_hud` for always-on-top frameless overlays.
-- **Live Theme Inspector** — debug-only window for tweaking theme tokens at runtime; compiled to a no-op in release builds.
-- **Optional native vibrancy** — feature-gated Windows/macOS backdrop effects via `window-vibrancy`.
+---
+
+## Why egui-next?
+
+`egui` is fast, tiny, and pure Rust — but its default styling reads like an internal debug tool, and every app ends up rebuilding the same buttons, cards, toasts, and layout helpers.
+
+**egui-next is that missing layer.** Built directly on `egui` / `eframe`, it gives you:
+
+- **A real design system out of the box** — Zinc dark/light tokens, border-driven elevation, controlled spacing scale, soft radii, and density presets.
+- **Modern typography and icons** — Inter (Regular/Medium/SemiBold), JetBrains Mono, and the Lucide icon font are bundled and wired into named font families. No asset hunting, no tofu icons.
+- **Motion that feels alive** — animated hover/press/focus transitions, mount/unmount `presence`, pulsing status dots, and shimmer skeletons. Repaints are requested only while animations are active.
+- **Pieces you would otherwise rewrite** — command palette (Cmd/Ctrl+K), toast stack, interactive cards, badges, search/text input, and a frameless always-on-top HUD viewport preset.
+- **A live Theme Inspector (debug builds)** — tweak colors, spacing, radii, and animation timings at runtime; the release build compiles it to a no-op.
+- **Commercial-friendly licensing** — `MIT OR Apache-2.0`, with permissive OFL/ISC font and icon assets attributed in `NOTICE`.
+
+> **egui 0.38 ready.** egui-next targets the current root-`Ui` API: implement `eframe::App::ui`, show panels with `CentralPanel::default().show(ui, ...)`, and clone the context with `ui.ctx().clone()` for overlays.
+
+## What's inside
+
+| Area | What you get |
+| --- | --- |
+| **Tokens** | `Tokens` struct, `Density::{Compact, Default, Comfortable}`, `Tokens::dark()` / `Tokens::light()`, active tokens stored in `Context`. |
+| **Theme & fonts** | `apply_theme`, `apply_tokens`, `install_fonts`; Inter, JetBrains Mono, and Lucide loaded as named families (`"medium"`, `"semibold"`, `"icons"`). |
+| **Typography** | `Text::h1`, `h2`, `body`, `label`, `muted`, `mono`, `caption` plus `icon()` helper. |
+| **Motion** | `ease_out_cubic`, `ease_out_quint`, `ease_in_out_cubic`, `animate_bool`, `presence`, `pulse_dot`, `skeleton_block`. |
+| **Layout** | `card`, `row`, `stack`, `between` (justify-between), `divider`, `spacer`, `grid_cards`, `virtual_list` (virtualized scrolling). |
+| **Widgets** | `Button`, `Badge`, `InteractiveCard`, `Input`, `ToastManager`, `CommandPalette`, `WindowPreset::floating_hud`. |
+| **Inspector** | `ThemeInspector` — debug-only live token editor (`#[cfg(debug_assertions)]`). |
+| **Vibrancy (opt-in)** | `vibrancy` feature wrapping Windows Mica/Acrylic/blur and macOS `NSVisualEffectView`. |
+
+### Widgets at a glance
+
+| Widget | Highlights |
+| --- | --- |
+| `Button` | Primary, Secondary, Ghost, Destructive · `Sm`/`Md`/`Lg` · leading icon · disabled · full-width · animated hover/press. |
+| `Badge` | Neutral, Success, Warning, Danger, Info tones · optional dot or icon · pill shape. |
+| `InteractiveCard` | Whole-card hover/pressed state passed into content via `CardState { hovered, pressed, hover_t }`. |
+| `Input` | Text field and search-bar preset · animated focus ring · clear button · leading icon · vertically centered text. |
+| `ToastManager` | Bottom-right stack · Info/Success/Warning/Error · fade + slide-in · auto-dismiss · manual close. |
+| `CommandPalette` | Cmd/Ctrl+K · live filtering · ArrowUp/ArrowDown/Enter/Esc · backdrop click · returns the selected action id. |
+| `WindowPreset::floating_hud` | Frameless, transparent, always-on-top, taskbar-less viewport builder + draggable glass surface. |
+
+## Command palette
+
+<p align="center">
+  <img src="assets/screenshots/command-palette.png" alt="egui-next command palette" width="72%">
+</p>
+
+`CommandPalette::show(ctx, &commands)` renders a centered overlay, auto-focuses the filter input, and returns `Option<&str>` with the chosen command id — easy to wire into a plain `match` action handler.
 
 ## Installation
 
@@ -23,7 +77,7 @@ A modern UI framework layer built on top of [`egui`](https://crates.io/crates/eg
 egui-next = "0.1"
 ```
 
-While developing locally:
+Working locally in a workspace:
 
 ```toml
 [dependencies]
@@ -39,7 +93,13 @@ use eframe::egui;
 use egui_next::prelude::*;
 
 fn main() -> eframe::Result<()> {
-    let options = eframe::NativeOptions::default();
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_title("egui-next demo")
+            .with_inner_size([960.0, 620.0]),
+        ..Default::default()
+    };
+
     eframe::run_native(
         "egui-next demo",
         options,
@@ -66,6 +126,7 @@ impl eframe::App for DemoApp {
                     ui,
                     |ui| {
                         ui.label(Text::h2("TinyMeet"));
+                        ui.label(Text::muted("Local-first meeting notes"));
                     },
                     |ui| {
                         if Button::primary("Start Recording")
@@ -81,7 +142,11 @@ impl eframe::App for DemoApp {
         });
 
         let commands = [
-            CommandItem { id: "rec", label: "Start Recording", shortcut: Some("Cmd+R") },
+            CommandItem {
+                id: "rec",
+                label: "Start Recording",
+                shortcut: Some("Cmd+R"),
+            },
         ];
         if let Some(action) = self.palette.show(&ctx, &commands) {
             self.toasts.info(format!("Action: {action}"));
@@ -92,35 +157,29 @@ impl eframe::App for DemoApp {
 }
 ```
 
-## Modules
-
-| Module | Purpose |
-| --- | --- |
-| `tokens` | `Tokens` struct, `Density` presets, `Tokens::dark()` / `Tokens::light()`. |
-| `theme` | `apply_theme`, `apply_tokens`, `install_fonts`, `tokens(ctx)` accessor. |
-| `typography` | `Text` helpers (`h1`, `h2`, `body`, `label`, `muted`, `mono`, `caption`) and `icon`. |
-| `icons` | Verified Lucide codepoint constants. |
-| `motion` | Easing functions, `lerp_color`, `presence`, `pulse_dot`, `skeleton_block`. |
-| `layout` | `card`, `row`, `stack`, `between`, `divider`, `spacer`, `grid_cards`, `virtual_list`. |
-| `inspector` | `ThemeInspector` (debug-only live token editor). |
-| `vibrancy` | Optional native backdrop helper (feature `vibrancy`). |
-| `widgets::button` | `Button`, `ButtonSize`, `ButtonVariant`. |
-| `widgets::badge` | `Badge`, `BadgeTone`. |
-| `widgets::card` | `InteractiveCard`, `CardState`. |
-| `widgets::input` | `Input` text field and search bar. |
-| `widgets::toast` | `ToastManager`, `ToastKind`. |
-| `widgets::command_palette` | `CommandPalette`, `CommandItem`. |
-| `widgets::hud` | `WindowPreset::floating_hud`, `WindowPreset::show_hud_surface`. |
-
 ## Showcase
 
-Run the bundled showcase application:
+Run the bundled demo to see everything together:
 
 ```sh
 cargo run --example showcase
 ```
 
-It demonstrates the theme, typography, icons, buttons, badges, interactive cards, search input, toasts, command palette (Ctrl/Cmd+K), floating HUD viewport, virtualized transcript list, and the live theme inspector.
+It demonstrates the theme, typography, icons, button variants and sizes, badges, interactive session cards, live search, toasts, the command palette, the floating HUD viewport, a 600-row virtualized transcript list, presence animation, and the live Theme Inspector.
+
+## Modules
+
+| Module | Purpose |
+| --- | --- |
+| `tokens` | `Tokens`, `Density`, dark/light palettes. |
+| `theme` | Font installation, `Visuals`/`Style` application, active token storage. |
+| `typography` | `Text` scale helpers and icon rendering. |
+| `icons` | Verified Lucide codepoint constants (from Lucide 1.98.0 `codepoints.json`). |
+| `motion` | Easing, color lerp, presence, pulse dot, skeleton block. |
+| `layout` | Card, row, stack, between, divider, spacer, grid, virtual list. |
+| `inspector` | `ThemeInspector` (debug-only). |
+| `vibrancy` | Feature-gated native OS backdrop effects. |
+| `widgets` | `badge`, `button`, `card`, `command_palette`, `hud`, `input`, `toast`. |
 
 ## Native vibrancy (optional)
 
@@ -141,4 +200,4 @@ let _ = vibrancy::apply(&cc, VibrancyEffect::Mica, Some(true));
 
 Dual-licensed under `MIT OR Apache-2.0`. See `LICENSE-MIT` and `LICENSE-APACHE`.
 
-Bundled third-party assets (fonts and icons) are listed in `NOTICE` with their licenses in `licenses/`.
+Bundled third-party assets (Inter, JetBrains Mono, Lucide) are listed in `NOTICE` with their licenses in `licenses/`.
