@@ -1,0 +1,27 @@
+egui-next
+=========
+
+Copyright (c) 2026 egui-next contributors
+
+This product is dual-licensed under MIT OR Apache-2.0.
+
+Third-party assets bundled with egui-next
+-----------------------------------------
+
+Inter
+  Version:   4.1
+  Source:    https://github.com/rsms/inter
+  License:   SIL Open Font License 1.1 (see licenses/Inter-OFL.txt)
+  Copyright: Copyright (c) 2016 The Inter Project Authors
+
+JetBrains Mono
+  Version:   2.304
+  Source:    https://github.com/JetBrains/JetBrainsMono
+  License:   SIL Open Font License 1.1 (see licenses/JetBrainsMono-OFL.txt)
+  Copyright: Copyright 2020 The JetBrains Mono Project Authors
+
+Lucide Icons (font)
+  Version:   1.98.0
+  Source:    https://github.com/lucide-icons/lucide
+  License:   ISC License (see licenses/Lucide-ISC.txt)
+  Copyright: Copyright (c) 2026 Lucide Icons and Contributors
