@@ -140,6 +140,7 @@ impl<'a> Input<'a> {
                         .hint_text(RichText::new(self.placeholder).color(t.text_subtle))
                         .password(self.password)
                         .frame(Frame::NONE)
+                        .align(egui::Align2::LEFT_CENTER)
                         .desired_width(input_width)
                         .text_color(t.text_primary);
                     let resp = ui.add(edit);
