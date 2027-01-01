@@ -3,8 +3,8 @@
 use std::sync::Arc;
 
 use egui::{
-    Context, CornerRadius, FontData, FontDefinitions, FontFamily, Id, Margin, Stroke, Theme, Vec2,
-    Visuals,
+    Context, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Id, Margin, Stroke,
+    TextStyle, Theme, Vec2, Visuals,
 };
 
 use crate::tokens::Tokens;
@@ -144,6 +144,26 @@ pub fn apply_tokens(ctx: &Context, tokens: &Tokens) {
         style.spacing.window_margin = Margin::same(tokens.space_lg as i8);
         style.spacing.interact_size.y = 30.0;
         style.animation_time = tokens.anim_fast;
+        style.text_styles = [
+            (
+                TextStyle::Heading,
+                FontId::new(
+                    tokens.font_size_xl,
+                    FontFamily::Name(FAMILY_SEMIBOLD.into()),
+                ),
+            ),
+            (TextStyle::Body, FontId::proportional(tokens.font_size_md)),
+            (
+                TextStyle::Button,
+                FontId::new(tokens.font_size_sm, FontFamily::Name(FAMILY_MEDIUM.into())),
+            ),
+            (TextStyle::Small, FontId::proportional(tokens.font_size_xs)),
+            (
+                TextStyle::Monospace,
+                FontId::new(tokens.font_size_sm, FontFamily::Monospace),
+            ),
+        ]
+        .into();
     });
 
     ctx.data_mut(|d| d.insert_temp(tokens_id(), tokens.clone()));

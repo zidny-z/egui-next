@@ -31,7 +31,7 @@
 - **A real design system out of the box** — Zinc dark/light tokens, border-driven elevation, controlled spacing scale, soft radii, and density presets.
 - **Modern typography and icons** — Inter (Regular/Medium/SemiBold), JetBrains Mono, and the Lucide icon font are bundled and wired into named font families. No asset hunting, no tofu icons.
 - **Motion that feels alive** — animated hover/press/focus transitions, mount/unmount `presence`, pulsing status dots, and shimmer skeletons. Repaints are requested only while animations are active.
-- **Pieces you would otherwise rewrite** — command palette (Cmd/Ctrl+K), searchable grouped picker dialog, toast stack, interactive cards, badges, search/text input, and a frameless always-on-top HUD viewport preset.
+- **Pieces you would otherwise rewrite** — command palette (Cmd/Ctrl+K), searchable grouped picker dialog, modal loading overlay with progress, toast stack, interactive cards with selected state, badges, progress bars, search/text input, and a frameless always-on-top HUD viewport preset.
 - **A live Theme Inspector (debug builds)** — tweak colors, spacing, radii, and animation timings at runtime; the release build compiles it to a no-op.
 - **Commercial-friendly licensing** — `MIT OR Apache-2.0`, with permissive OFL/ISC font and icon assets attributed in `NOTICE`.
 
@@ -43,10 +43,10 @@
 | --- | --- |
 | **Tokens** | `Tokens` struct, `Density::{Compact, Default, Comfortable}`, `Tokens::dark()` / `Tokens::light()`, active tokens stored in `Context`. |
 | **Theme & fonts** | `apply_theme`, `apply_tokens`, `install_fonts`; Inter, JetBrains Mono, and Lucide loaded as named families (`"medium"`, `"semibold"`, `"icons"`). |
-| **Typography** | `Text::h1`, `h2`, `body`, `label`, `muted`, `mono`, `caption` plus `icon()` helper. |
+| **Typography** | `Text::h1` 24 SemiBold, `h2` 18 Medium, `body` 14, `label` 13 Medium, `muted` 13, `mono` 13, `caption` 12, plus `icon()` helper. |
 | **Motion** | `ease_out_cubic`, `ease_out_quint`, `ease_in_out_cubic`, `animate_bool`, `presence`, `pulse_dot`, `skeleton_block`. |
 | **Layout** | `card`, `row`, `stack`, `between` (justify-between), `divider`, `spacer`, `grid_cards`, `virtual_list` (virtualized scrolling). |
-| **Widgets** | `Button`, `Badge`, `InteractiveCard`, `Input`, `ToastManager`, `CommandPalette`, `SearchablePicker`, `WindowPreset::floating_hud`. |
+| **Widgets** | `Button`, `Badge`, `InteractiveCard`, `Input`, `ProgressBar`, `LoadingOverlay`, `ToastManager`, `CommandPalette`, `SearchablePicker`, `WindowPreset::floating_hud`. |
 | **Inspector** | `ThemeInspector` — debug-only live token editor (`#[cfg(debug_assertions)]`). |
 | **Vibrancy (opt-in)** | `vibrancy` feature wrapping Windows Mica/Acrylic/blur and macOS `NSVisualEffectView`. |
 
@@ -54,10 +54,12 @@
 
 | Widget | Highlights |
 | --- | --- |
-| `Button` | Primary, Secondary, Ghost, Destructive · `Sm`/`Md`/`Lg` · leading icon · disabled · full-width · animated hover/press. |
-| `Badge` | Neutral, Success, Warning, Danger, Info tones · optional dot or icon · pill shape. |
-| `InteractiveCard` | Whole-card hover/pressed state passed into content via `CardState { hovered, pressed, hover_t }`. |
-| `Input` | Text field and search-bar preset · animated focus ring · clear button · leading icon · vertically centered text. |
+| `Button` | Primary, Secondary, Ghost, Destructive · `Sm` 28 / `Md` 36 / `Lg` 44 · 16px icons · leading icon · disabled · full-width · animated hover/press. |
+| `Badge` | Neutral, Success, Warning, Danger, Info tones · quiet 6px tag radius · optional dot or icon. |
+| `InteractiveCard` | Whole-card hover/pressed state plus `selected(true)` active surface step, passed into content via `CardState { hovered, pressed, selected, hover_t }`. |
+| `Input` | 36px text field and search-bar preset · animated focus ring · clear button · 16px leading icon · vertically centered text. |
+| `ProgressBar` | `Some(fraction)` determinate fill or `None` animated indeterminate sweep · custom height · token track/accent. |
+| `LoadingOverlay` | Dimmed modal backdrop + centered card with pulse dot, title, detail, stage, progress bar, and elapsed timer for long local jobs. |
 | `ToastManager` | Bottom-right stack · Info/Success/Warning/Error · fade + slide-in · auto-dismiss · manual close. |
 | `CommandPalette` | Cmd/Ctrl+K · live filtering · ArrowUp/ArrowDown/Enter/Esc · backdrop click · returns the selected action id. |
 | `SearchablePicker` | Centered modal with backdrop, title/close, description, auto-focused search, grouped items with right-aligned group meta, selected highlight + check, empty state, Esc/backdrop close; returns `PickerChoice { group_id, item_id }`. |
@@ -95,6 +97,22 @@ if let Some(choice) = picker.show(ctx, &groups, Some(PickerChoice { group_id: "i
 ```
 
 Filtering is case-insensitive across group label/id and item label/id/detail; a query matching a group shows all its items. The search field is auto-focused, the dialog closes on Esc, backdrop click, or the close button, and the scroll area grows to `max_height` only when results need it.
+
+## Loading overlay and progress
+
+Use `ProgressBar::new(fraction)` for inline progress (`None` shows an animated indeterminate sweep) and `LoadingOverlay` to block the UI during a long local job:
+
+```rust
+if let Some(job) = &self.import_job {
+    LoadingOverlay::new("Importing audio", &job.stage)
+        .detail(&job.title)
+        .fraction(job.fraction)
+        .elapsed_ms(job.started_at.elapsed().as_millis() as u64)
+        .show(ctx);
+}
+```
+
+The overlay dims the app, centers a surface card with a live pulse dot, stage line, progress bar, and `mm:ss` elapsed timer, and keeps repainting until the job finishes.
 
 ## Installation
 

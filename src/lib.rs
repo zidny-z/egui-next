@@ -26,6 +26,8 @@ pub mod widgets {
     pub mod command_palette;
     pub mod hud;
     pub mod input;
+    pub mod loading_overlay;
+    pub mod progress;
     pub mod searchable_picker;
     pub mod toast;
 }
@@ -47,6 +49,8 @@ pub mod prelude {
     pub use crate::widgets::command_palette::{CommandItem, CommandPalette};
     pub use crate::widgets::hud::WindowPreset;
     pub use crate::widgets::input::Input;
+    pub use crate::widgets::loading_overlay::LoadingOverlay;
+    pub use crate::widgets::progress::ProgressBar;
     pub use crate::widgets::searchable_picker::{
         PickerChoice, PickerGroup, PickerItem, PickerOptions, SearchablePicker,
     };

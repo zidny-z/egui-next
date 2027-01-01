@@ -3,7 +3,7 @@
 use egui::{Color32, CornerRadius, FontFamily, FontId, Id, Response, Sense, Stroke, Ui, Vec2};
 
 use crate::motion::{animate_bool, lerp_color};
-use crate::theme::{tokens, FAMILY_ICONS};
+use crate::theme::{tokens, FAMILY_ICONS, FAMILY_MEDIUM};
 
 /// Visual variant of a button.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -101,15 +101,15 @@ impl<'a> Button<'a> {
         let t = tokens(ui.ctx());
 
         let (height, pad_x, font_size, icon_size, radius) = match self.size {
-            ButtonSize::Sm => (28.0, 10.0, 12.0, 12.5, t.radius_sm),
-            ButtonSize::Md => (34.0, 14.0, 13.0, 14.0, t.radius_md),
-            ButtonSize::Lg => (40.0, 18.0, 14.0, 15.5, 10),
+            ButtonSize::Sm => (28.0, 10.0, t.font_size_xs, 14.0, t.radius_sm),
+            ButtonSize::Md => (36.0, 14.0, t.font_size_sm, 16.0, t.radius_md),
+            ButtonSize::Lg => (44.0, 18.0, t.font_size_md, 18.0, 10),
         };
 
-        let text_font = FontId::proportional(font_size);
+        let text_font = FontId::new(font_size, FontFamily::Name(FAMILY_MEDIUM.into()));
         let icon_font = FontId::new(icon_size, FontFamily::Name(FAMILY_ICONS.into()));
         let icon_gap = if self.icon.is_some() && !self.label.is_empty() {
-            6.0
+            8.0
         } else {
             0.0
         };

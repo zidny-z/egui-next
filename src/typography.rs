@@ -18,39 +18,39 @@ impl Text {
         RichText::new(text).font(named_font(24.0, FAMILY_SEMIBOLD))
     }
 
-    /// Sub-heading (18px SemiBold).
+    /// Sub-heading (18px Medium).
     pub fn h2(text: impl Into<String>) -> RichText {
-        RichText::new(text).font(named_font(18.0, FAMILY_SEMIBOLD))
+        RichText::new(text).font(named_font(18.0, FAMILY_MEDIUM))
     }
 
-    /// Default body text (13.5px Regular).
+    /// Default body text (14px Regular).
     pub fn body(text: impl Into<String>) -> RichText {
-        RichText::new(text).font(FontId::proportional(13.5))
+        RichText::new(text).font(FontId::proportional(14.0))
     }
 
-    /// Medium-weight label text (12.5px Medium).
+    /// Medium-weight label text (13px Medium).
     pub fn label(text: impl Into<String>) -> RichText {
-        RichText::new(text).font(named_font(12.5, FAMILY_MEDIUM))
+        RichText::new(text).font(named_font(13.0, FAMILY_MEDIUM))
     }
 
-    /// Muted secondary text (12.5px).
+    /// Muted secondary text (13px).
     pub fn muted(text: impl Into<String>) -> RichText {
         RichText::new(text)
-            .font(FontId::proportional(12.5))
+            .font(FontId::proportional(13.0))
             .color(Tokens::default().text_muted)
     }
 
-    /// Monospace technical text (12.5px JetBrains Mono).
+    /// Monospace technical text (13px JetBrains Mono).
     pub fn mono(text: impl Into<String>) -> RichText {
         RichText::new(text)
-            .font(FontId::new(12.5, FontFamily::Monospace))
+            .font(FontId::new(13.0, FontFamily::Monospace))
             .color(Tokens::default().text_secondary)
     }
 
-    /// Small caption text (11px).
+    /// Small caption text (12px).
     pub fn caption(text: impl Into<String>) -> RichText {
         RichText::new(text)
-            .font(FontId::proportional(11.0))
+            .font(FontId::proportional(12.0))
             .color(Tokens::default().text_subtle)
     }
 }

@@ -12,6 +12,8 @@ pub struct CardState {
     pub hovered: bool,
     /// Whether a pointer button is held down on the card.
     pub pressed: bool,
+    /// Whether the card is the active/selected item.
+    pub selected: bool,
     /// Smoothly interpolated hover value (`0.0` idle → `1.0` hovered).
     pub hover_t: f32,
 }
@@ -21,6 +23,7 @@ pub struct InteractiveCard {
     id: Id,
     padding: Option<f32>,
     radius: Option<u8>,
+    selected: bool,
 }
 
 impl InteractiveCard {
@@ -30,6 +33,7 @@ impl InteractiveCard {
             id: Id::unique(id_source),
             padding: None,
             radius: None,
+            selected: false,
         }
     }
 
@@ -42,6 +46,12 @@ impl InteractiveCard {
     /// Overrides the corner radius (defaults to `tokens.radius_lg`).
     pub fn radius(mut self, px: u8) -> Self {
         self.radius = Some(px);
+        self
+    }
+
+    /// Marks the card as the active/selected item.
+    pub fn selected(mut self, selected: bool) -> Self {
+        self.selected = selected;
         self
     }
 
@@ -67,8 +77,18 @@ impl InteractiveCard {
             t.anim_fast,
         );
 
-        let bg = lerp_color(t.bg_surface, t.bg_hover, hover_t);
-        let border = lerp_color(t.border, t.border_hover, hover_t);
+        let base_bg = if self.selected {
+            t.bg_elevated
+        } else {
+            t.bg_surface
+        };
+        let base_border = if self.selected {
+            t.border_strong
+        } else {
+            t.border
+        };
+        let bg = lerp_color(base_bg, t.bg_hover, hover_t);
+        let border = lerp_color(base_border, t.border_hover, hover_t);
         let padding = self.padding.unwrap_or(t.space_md) as i8;
         let radius = self.radius.unwrap_or(t.radius_lg);
 
@@ -85,6 +105,7 @@ impl InteractiveCard {
                         CardState {
                             hovered: prev_hovered,
                             pressed: prev_pressed,
+                            selected: self.selected,
                             hover_t,
                         },
                     );

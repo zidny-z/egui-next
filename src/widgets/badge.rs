@@ -2,7 +2,7 @@
 
 use egui::{Color32, CornerRadius, FontFamily, FontId, Frame, Margin, Response, Sense, Stroke, Ui};
 
-use crate::theme::{tokens, FAMILY_ICONS, FAMILY_SEMIBOLD};
+use crate::theme::{tokens, FAMILY_ICONS, FAMILY_MEDIUM};
 
 /// Semantic tone of a [`Badge`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -74,33 +74,29 @@ impl<'a> Badge<'a> {
         let t = tokens(ui.ctx());
 
         let (bg, fg, border) = match self.tone {
-            BadgeTone::Neutral => (
-                Color32::from_rgba_unmultiplied(63, 63, 70, 110),
-                t.text_secondary,
-                Color32::from_rgba_unmultiplied(82, 82, 91, 140),
-            ),
+            BadgeTone::Neutral => (t.bg_elevated, t.text_secondary, t.border_strong),
             BadgeTone::Success => (
-                with_alpha(t.success, 36),
+                with_alpha(t.success, 28),
                 t.success,
-                with_alpha(t.success, 90),
+                with_alpha(t.success, 80),
             ),
             BadgeTone::Warning => (
-                with_alpha(t.warning, 36),
+                with_alpha(t.warning, 28),
                 t.warning,
-                with_alpha(t.warning, 90),
+                with_alpha(t.warning, 80),
             ),
-            BadgeTone::Danger => (with_alpha(t.danger, 36), t.danger, with_alpha(t.danger, 90)),
-            BadgeTone::Info => (with_alpha(t.info, 36), t.info, with_alpha(t.info, 90)),
+            BadgeTone::Danger => (with_alpha(t.danger, 28), t.danger, with_alpha(t.danger, 80)),
+            BadgeTone::Info => (with_alpha(t.info, 28), t.info, with_alpha(t.info, 80)),
         };
 
         Frame::new()
             .fill(bg)
             .stroke(Stroke::new(1.0, border))
-            .corner_radius(CornerRadius::same(255))
-            .inner_margin(Margin::symmetric(9, 3))
+            .corner_radius(CornerRadius::same(t.radius_sm))
+            .inner_margin(Margin::symmetric(8, 3))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.spacing_mut().item_spacing.x = 5.0;
+                    ui.spacing_mut().item_spacing.x = 6.0;
 
                     if self.dot {
                         let (rect, _) =
@@ -111,14 +107,17 @@ impl<'a> Badge<'a> {
                     if let Some(ic) = self.icon {
                         ui.label(
                             egui::RichText::new(ic)
-                                .font(FontId::new(11.0, FontFamily::Name(FAMILY_ICONS.into())))
+                                .font(FontId::new(12.0, FontFamily::Name(FAMILY_ICONS.into())))
                                 .color(fg),
                         );
                     }
 
                     ui.label(
                         egui::RichText::new(self.label)
-                            .font(FontId::new(11.5, FontFamily::Name(FAMILY_SEMIBOLD.into())))
+                            .font(FontId::new(
+                                t.font_size_xs,
+                                FontFamily::Name(FAMILY_MEDIUM.into()),
+                            ))
                             .color(fg),
                     );
                 });

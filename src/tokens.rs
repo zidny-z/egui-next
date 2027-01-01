@@ -132,8 +132,8 @@ impl Tokens {
             radius_md: 8,
             radius_lg: 12,
 
-            font_size_xs: 11.0,
-            font_size_sm: 12.5,
+            font_size_xs: 12.0,
+            font_size_sm: 13.0,
             font_size_md: 14.0,
             font_size_lg: 18.0,
             font_size_xl: 24.0,

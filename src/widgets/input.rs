@@ -106,7 +106,7 @@ impl<'a> Input<'a> {
             .fill(t.bg_input)
             .stroke(Stroke::new(1.0, border_color))
             .corner_radius(CornerRadius::same(t.radius_md))
-            .inner_margin(Margin::symmetric(10, 7))
+            .inner_margin(Margin::symmetric(12, 8))
             .show(ui, |ui| {
                 if self.full_width {
                     ui.set_width(ui.available_width());
@@ -119,7 +119,7 @@ impl<'a> Input<'a> {
                         let ic_color = lerp_color(t.text_subtle, t.text_secondary, focus_t);
                         ui.label(
                             RichText::new(ic)
-                                .font(FontId::new(13.5, FontFamily::Name(FAMILY_ICONS.into())))
+                                .font(FontId::new(16.0, FontFamily::Name(FAMILY_ICONS.into())))
                                 .color(ic_color),
                         );
                     }
@@ -149,7 +149,7 @@ impl<'a> Input<'a> {
                         let clear_btn = ui.add(
                             egui::Button::new(
                                 RichText::new(icons::CLOSE)
-                                    .font(FontId::new(11.0, FontFamily::Name(FAMILY_ICONS.into())))
+                                    .font(FontId::new(14.0, FontFamily::Name(FAMILY_ICONS.into())))
                                     .color(t.text_muted),
                             )
                             .frame(false),
