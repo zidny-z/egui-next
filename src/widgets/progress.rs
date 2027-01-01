@@ -40,8 +40,8 @@ impl ProgressBar {
             Some(fraction) => (fraction.clamp(0.0, 1.0), 0.0),
             None => {
                 let time = ui.ctx().input(|i| i.time) as f32;
-                let sweep = (time * 0.8).fract();
-                let band = 0.28_f32;
+                let sweep = (time * 0.55).fract();
+                let band = 0.32_f32;
                 let start = (sweep * (1.0 + band) - band).clamp(0.0, 1.0);
                 let end = (start + band).min(1.0);
                 (end - start, start)

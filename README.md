@@ -63,7 +63,7 @@
 | `ToastManager` | Bottom-right stack · Info/Success/Warning/Error · fade + slide-in · auto-dismiss · manual close. |
 | `CommandPalette` | Cmd/Ctrl+K · live filtering · ArrowUp/ArrowDown/Enter/Esc · backdrop click · returns the selected action id. |
 | `SearchablePicker` | Centered modal with backdrop, title/close, description, auto-focused search, grouped items with right-aligned group meta, selected highlight + check, empty state, Esc/backdrop close; returns `PickerChoice { group_id, item_id }`. |
-| `WindowPreset::floating_hud` | Frameless, transparent, always-on-top, taskbar-less viewport builder + draggable glass surface. |
+| `WindowPreset::floating_hud` | Frameless, transparent, always-on-top, taskbar-less viewport builder + draggable glass surface that adapts to dark graphite or light frosted tokens. |
 
 ## Light and dark themes
 

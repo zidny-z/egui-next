@@ -5,6 +5,8 @@ use egui::{
     ViewportCommand,
 };
 
+use crate::theme::tokens;
+
 /// Viewport presets and HUD surface helpers.
 pub struct WindowPreset;
 
@@ -21,14 +23,25 @@ impl WindowPreset {
             .with_taskbar(false)
     }
 
-    /// Renders a dark glass HUD surface. Dragging the surface starts a window drag.
+    /// Renders the glass HUD surface using the active theme tokens, adapting
+    /// between dark graphite glass and light frosted glass. Dragging the
+    /// surface starts a window drag.
     pub fn show_hud_surface(ui: &mut Ui, ctx: &Context, content: impl FnOnce(&mut Ui)) -> Response {
-        let frame = Frame::new()
-            .fill(Color32::from_rgba_unmultiplied(15, 15, 18, 228))
-            .stroke(Stroke::new(
-                1.0,
+        let t = tokens(ui.ctx());
+        let (fill, border) = if t.dark_mode {
+            (
+                Color32::from_rgba_unmultiplied(15, 15, 18, 228),
                 Color32::from_rgba_unmultiplied(255, 255, 255, 24),
-            ))
+            )
+        } else {
+            (
+                Color32::from_rgba_unmultiplied(250, 250, 250, 240),
+                Color32::from_rgba_unmultiplied(9, 9, 11, 32),
+            )
+        };
+        let frame = Frame::new()
+            .fill(fill)
+            .stroke(Stroke::new(1.0, border))
             .corner_radius(CornerRadius::same(14))
             .inner_margin(Margin::symmetric(14, 10));
 
