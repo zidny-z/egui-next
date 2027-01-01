@@ -58,7 +58,7 @@
 | `Badge` | Neutral, Success, Warning, Danger, Info tones · quiet 6px tag radius · optional dot or icon. |
 | `InteractiveCard` | Whole-card hover/pressed state plus `selected(true)` active surface step, passed into content via `CardState { hovered, pressed, selected, hover_t }`. |
 | `Input` | 36px text field and search-bar preset · animated focus ring · clear button · 16px leading icon · vertically centered text. |
-| `ProgressBar` | `Some(fraction)` determinate fill or `None` animated indeterminate sweep · custom height · token track/accent. |
+| `ProgressBar` | `Some(fraction)` determinate fill or `None` continuous indeterminate band (grow → slide → shrink, no pauses/jumps) · custom height · token track/accent. |
 | `LoadingOverlay` | Dimmed modal backdrop + centered card with pulse dot, title, detail, stage, progress bar, and elapsed timer for long local jobs. |
 | `ToastManager` | Bottom-right stack · Info/Success/Warning/Error · fade + slide-in · auto-dismiss · manual close. |
 | `CommandPalette` | Cmd/Ctrl+K · live filtering · ArrowUp/ArrowDown/Enter/Esc · backdrop click · returns the selected action id. |
@@ -130,9 +130,9 @@ Working locally in a workspace:
 ```toml
 [dependencies]
 egui-next = { path = "../egui-next" }
-# Enable native OS vibrancy (Windows Mica/Acrylic, macOS NSVisualEffectView):
-# egui-next = { path = "../egui-next", features = ["vibrancy"] }
 ```
+
+`egui-next` intentionally enables no renderer feature on its `eframe` dependency; the application selects `eframe` with its own renderer (`glow`, `wgpu`, or both). The bundled showcase example uses `wgpu` via a dev-dependency.
 
 ## Quick start
 
