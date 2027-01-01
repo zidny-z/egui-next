@@ -42,6 +42,8 @@ pub const PLAY: &str = "\u{e13c}";
 pub const PAUSE: &str = "\u{e12e}";
 /// Copy icon.
 pub const COPY: &str = "\u{e09e}";
+/// Edit / pencil icon.
+pub const EDIT: &str = "\u{e172}";
 /// Refresh icon.
 pub const REFRESH: &str = "\u{e145}";
 /// Circle with center dot.
@@ -85,6 +87,7 @@ mod tests {
             PLAY,
             PAUSE,
             COPY,
+            EDIT,
             REFRESH,
             CIRCLE_DOT,
             ACTIVITY,
