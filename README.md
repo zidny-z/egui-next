@@ -41,9 +41,9 @@
 
 | Area | What you get |
 | --- | --- |
-| **Tokens** | `Tokens` struct, `Density::{Compact, Default, Comfortable}`, `Tokens::dark()` / `Tokens::light()`, active tokens stored in `Context`. |
+| **Tokens** | `Tokens` struct, `Density::{Compact, Default, Comfortable}`, `Tokens::dark()` / `Tokens::light()`, active tokens stored in `Context` and synced to `active_tokens()` for theme-aware text helpers. |
 | **Theme & fonts** | `apply_theme`, `apply_tokens`, `install_fonts`; Inter, JetBrains Mono, and Lucide loaded as named families (`"medium"`, `"semibold"`, `"icons"`). |
-| **Typography** | `Text::h1` 24 SemiBold, `h2` 18 Medium, `body` 14, `label` 13 Medium, `muted` 13, `mono` 13, `caption` 12, plus `icon()` helper. |
+| **Typography** | `Text::h1` 24 SemiBold, `h2` 18 Medium, `body` 14, `label` 13 Medium, `muted` 13, `mono` 13, `caption` 12, plus `icon()` helper; muted/mono/caption colors resolve from the active light/dark tokens. |
 | **Motion** | `ease_out_cubic`, `ease_out_quint`, `ease_in_out_cubic`, `animate_bool`, `presence`, `pulse_dot`, `skeleton_block`. |
 | **Layout** | `card`, `row`, `stack`, `between` (justify-between), `divider`, `spacer`, `grid_cards`, `virtual_list` (virtualized scrolling). |
 | **Widgets** | `Button`, `Badge`, `InteractiveCard`, `Input`, `ProgressBar`, `LoadingOverlay`, `ToastManager`, `CommandPalette`, `SearchablePicker`, `WindowPreset::floating_hud`. |
@@ -64,6 +64,10 @@
 | `CommandPalette` | Cmd/Ctrl+K · live filtering · ArrowUp/ArrowDown/Enter/Esc · backdrop click · returns the selected action id. |
 | `SearchablePicker` | Centered modal with backdrop, title/close, description, auto-focused search, grouped items with right-aligned group meta, selected highlight + check, empty state, Esc/backdrop close; returns `PickerChoice { group_id, item_id }`. |
 | `WindowPreset::floating_hud` | Frameless, transparent, always-on-top, taskbar-less viewport builder + draggable glass surface. |
+
+## Light and dark themes
+
+Call `apply_theme` once to install fonts, then switch at runtime with `apply_tokens(ctx, &Tokens::light())` or `Tokens::dark()`. `apply_tokens` updates the egui visuals, text styles, and the thread-local `active_tokens()` used by `Text::muted`, `Text::mono`, and `Text::caption`, so existing widgets and labels follow the new theme. Light tokens use darker semantic colors (success, warning, danger, info) for contrast on near-white surfaces, and primary buttons keep an inverted foreground on press in both modes.
 
 ## Command palette
 

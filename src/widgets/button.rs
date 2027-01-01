@@ -147,11 +147,16 @@ impl<'a> Button<'a> {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
         }
 
+        let primary_press = if t.dark_mode {
+            Color32::from_rgb(212, 212, 216)
+        } else {
+            Color32::from_rgb(63, 63, 70)
+        };
         let (bg_idle, bg_hover, bg_press, fg, stroke_idle, stroke_hover) = match self.variant {
             ButtonVariant::Primary => (
                 t.text_primary,
                 t.text_secondary,
-                Color32::from_rgb(212, 212, 216),
+                primary_press,
                 t.bg_base,
                 Color32::TRANSPARENT,
                 Color32::TRANSPARENT,

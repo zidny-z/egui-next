@@ -2,8 +2,7 @@
 
 use egui::{Color32, FontFamily, FontId, Response, RichText, Ui};
 
-use crate::theme::{FAMILY_ICONS, FAMILY_MEDIUM, FAMILY_SEMIBOLD};
-use crate::tokens::Tokens;
+use crate::theme::{active_tokens, FAMILY_ICONS, FAMILY_MEDIUM, FAMILY_SEMIBOLD};
 
 fn named_font(size: f32, family: &str) -> FontId {
     FontId::new(size, FontFamily::Name(family.into()))
@@ -37,21 +36,21 @@ impl Text {
     pub fn muted(text: impl Into<String>) -> RichText {
         RichText::new(text)
             .font(FontId::proportional(13.0))
-            .color(Tokens::default().text_muted)
+            .color(active_tokens().text_muted)
     }
 
     /// Monospace technical text (13px JetBrains Mono).
     pub fn mono(text: impl Into<String>) -> RichText {
         RichText::new(text)
             .font(FontId::new(13.0, FontFamily::Monospace))
-            .color(Tokens::default().text_secondary)
+            .color(active_tokens().text_secondary)
     }
 
     /// Small caption text (12px).
     pub fn caption(text: impl Into<String>) -> RichText {
         RichText::new(text)
             .font(FontId::proportional(12.0))
-            .color(Tokens::default().text_subtle)
+            .color(active_tokens().text_subtle)
     }
 }
 

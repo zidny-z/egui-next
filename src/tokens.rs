@@ -167,10 +167,10 @@ impl Tokens {
             text_subtle: Color32::from_rgb(113, 113, 122),
 
             accent: Color32::from_rgb(37, 99, 235),
-            success: Color32::from_rgb(5, 150, 105),
-            warning: Color32::from_rgb(217, 119, 6),
-            danger: Color32::from_rgb(220, 38, 38),
-            info: Color32::from_rgb(37, 99, 235),
+            success: Color32::from_rgb(4, 120, 87),
+            warning: Color32::from_rgb(180, 83, 9),
+            danger: Color32::from_rgb(185, 28, 28),
+            info: Color32::from_rgb(29, 78, 216),
             selection: Color32::from_rgba_unmultiplied(37, 99, 235, 60),
 
             ..Self::dark()

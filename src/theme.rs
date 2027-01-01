@@ -1,5 +1,6 @@
 //! Theme application: font installation, visuals/style setup, and active token storage.
 
+use std::cell::RefCell;
 use std::sync::Arc;
 
 use egui::{
@@ -18,6 +19,17 @@ pub const FAMILY_ICONS: &str = "icons";
 
 fn tokens_id() -> Id {
     Id::unique("egui_next::tokens")
+}
+
+thread_local! {
+    /// Active theme tokens for this UI thread, used by `Text` helpers that
+    /// build `RichText` without access to the egui context.
+    static ACTIVE_TOKENS: RefCell<Tokens> = RefCell::new(Tokens::dark());
+}
+
+/// Returns the most recently applied tokens on the current thread.
+pub fn active_tokens() -> Tokens {
+    ACTIVE_TOKENS.with(|tokens| tokens.borrow().clone())
 }
 
 /// Installs bundled Inter, JetBrains Mono, and Lucide fonts into the context.
@@ -167,10 +179,26 @@ pub fn apply_tokens(ctx: &Context, tokens: &Tokens) {
     });
 
     ctx.data_mut(|d| d.insert_temp(tokens_id(), tokens.clone()));
+    ACTIVE_TOKENS.with(|active| *active.borrow_mut() = tokens.clone());
 }
 
 /// Returns the tokens currently stored in the context, or the default dark tokens.
 pub fn tokens(ctx: &Context) -> Tokens {
     ctx.data(|d| d.get_temp::<Tokens>(tokens_id()))
         .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn active_tokens_follow_apply_tokens() {
+        let ctx = Context::default();
+        apply_theme(&ctx, &Tokens::light());
+        assert!(!active_tokens().dark_mode);
+        assert_eq!(active_tokens().bg_base, Tokens::light().bg_base);
+        apply_theme(&ctx, &Tokens::dark());
+        assert!(active_tokens().dark_mode);
+    }
 }
